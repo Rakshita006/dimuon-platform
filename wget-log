@@ -1,25 +1,0 @@
-HTTP request sent, awaiting response... 200 OK
-Length: 2244449133 (2.1G) [application/octet-stream]
-Saving to: ‘data/Run2012BC_DoubleMuParked_Muons.root’
-
-
-
-2026-12-26 15:18:35 (26.4 KB/s) - Read error at byte 1082871916/2244449133 (The TLS connection was non-properly terminated.). Retrying.
-
---2026-12-26 15:18:39--  (try: 5)  https://opendata.cern.ch/record/12341/files/Run2012BC_DoubleMuParked_Muons.root
-Connecting to opendata.cern.ch (opendata.cern.ch)|137.138.6.31|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 2244449133 (2.1G) [application/octet-stream]
-Saving to: ‘data/Run2012BC_DoubleMuParked_Muons.root’
-
-
-
-2026-12-26 15:20:50 (29.0 KB/s) - Read error at byte 1082871916/2244449133 (The TLS connection was non-properly terminated.). Retrying.
-
---2026-12-26 15:20:55--  (try: 6)  https://opendata.cern.ch/record/12341/files/Run2012BC_DoubleMuParked_Muons.root
-Connecting to opendata.cern.ch (opendata.cern.ch)|137.138.6.31|:443... connected.
-HTTP request sent, awaiting response... 200 OK
-Length: 2244449133 (2.1G) [application/octet-stream]
-Saving to: ‘data/Run2012BC_DoubleMuParked_Muons.root’
-
-   Run2012BC_DoubleMuParked_M   3%[>                                                 ]  65.24M   171KB/s    eta 13h 5m   Run2012BC_DoubleMuParked_Mu   3%[>                                                 ]  65.28M   173KB/s    eta 13h 3m  Run2012BC_DoubleMuParked_Muo   3%[>                                                 ]  65.30M   169KB/s    eta 13h 3m Run2012BC_DoubleMuParked_Muon   3%[>                                                 ]  65.31M   154KB/s    eta 13h 3m un2012BC_DoubleMuParked_Muons   3%[>                                                 ]  65.41M   167KB/s    eta 13h 2m n2012BC_DoubleMuParked_Muons.   3%[>                                                 ]  65.44M   163KB/s    eta 13h 2m 2012BC_DoubleMuParked_Muons.r   3%[>                                                 ]  65.49M   160KB/s    eta 13h 2m 012BC_DoubleMuParked_Muons.ro   3%[>                                                 ]  65.49M   138KB/s    eta 13h 2m 12BC_DoubleMuParked_Muons.roo   3%[>                                                 ]  65.52M   127KB/s    eta 13h 2m 2BC_DoubleMuParked_Muons.root   3%[>                                                 ]  65.55M   120KB/s    eta 13h 2m BC_DoubleMuParked_Muons.root    3%[>                                                 ]  65.58M   116KB/s    eta 13h 2m C_DoubleMuParked_Muons.root     3%[>                                                 ]  65.61M   115KB/s    eta 13h 1m _DoubleMuParked_Muons.root      3%[>                                                 ]  65.64M   109KB/s    eta 13h 1m DoubleMuParked_Muons.root       3%[>                                                 ]  65.67M   108KB/s    eta 13h 1m oubleMuParked_Muons.root        3%[>                                                 ]  65.72M   105KB/s    eta 13h 0m ubleMuParked_Muons.root         3%[>                                                 ]  65.75M  99.3KB/s    eta 13h 0m bleMuParked_Muons.root          3%[>                                                 ]  65.78M  97.6KB/s    eta 13h 0m leMuParked_Muons.root           3%[>                                                 ]  65.83M   106KB/s    eta 13h 0m eMuParked_Muons.root            3%[>                                                 ]  65.86M   106KB/s    eta 12h 59mMuParked_Muons.root             3%[>                                                 ]  65.91M   106KB/s    eta 12h 59muParked_Muons.root              3%[>                                                 ]  65.94M   106KB/s    eta 12h 59mParked_Muons.root               3%[>                                                 ]  65.97M   103KB/s    eta 12h 59marked_Muons.root                3%[>                                                 ]  66.00M   107KB/s    eta 12h 58mrked_Muons.root                 3%[>                                                 ]  66.02M   102KB/s    eta 12h 58mked_Muons.root                  3%[>                                                 ]  66.03M  91.0KB/s    eta 12h 58med_Muons.root                   3%[>                                                 ]  66.06M  91.5KB/s    eta 12h 58md_Muons.root                    3%[>                                                 ]  66.09M  89.4KB/s    eta 12h 58m_Muons.root                     3%[>                                                 ]  66.11M   100KB/s    eta 12h 58mMuons.root                      3%[>                                                 ]  66.14M   103KB/s    eta 12h 58m
