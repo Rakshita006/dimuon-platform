@@ -12,7 +12,7 @@ async def process(job, token):
     print(f"job {job.id}: events {start} to {stop}")
     # run in a thread so the worker can keep renewing its lock on the job
     counts = await asyncio.to_thread(process_range, FILE, start, stop)
-    return {"pairs": int(counts.sum())}
+    return {"counts": counts.tolist()}
 
 
 async def main():
