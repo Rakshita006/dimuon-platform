@@ -17,6 +17,14 @@ def handle(run_id, start, stop):
             "INSERT INTO chunk_results VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
             (run_id, start, counts.tolist()),
         )
+        conn.commit()  # make this chunk visible to other workers first
+        conn.execute(
+            """UPDATE runs SET seconds = EXTRACT(EPOCH FROM now() - created_at)
+               WHERE id = %s AND seconds IS NULL AND total_chunks =
+                 (SELECT count(*) FROM chunk_results WHERE run_id = %s)""",
+            (run_id, run_id),
+        )
+
 
 
 async def process(job, token):
