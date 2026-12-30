@@ -18,7 +18,7 @@ def process_range(path, start=0, stop=None):
     """Histogram of dimuon mass for events from start up to stop."""
     counts = np.zeros(len(BINS) - 1, dtype=np.int64)
     with uproot.open(path) as file:
-        for chunk in file["Events"].iterate(BRANCHES, step_size="50 MB",
+        for chunk in file["Events"].iterate(BRANCHES, step_size="10 MB",
                                             entry_start=start, entry_stop=stop):
             ev = chunk[chunk.nMuon == 2]
             ev = ev[ak.sum(ev.Muon_charge, axis=1) == 0]
