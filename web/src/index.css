@@ -80,3 +80,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--bright); outlin
 .history table { width: 100%; border-collapse: collapse; }
 .history th, .history td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
 button.scale { display: block; margin: 16px 0 0 auto; }
+
+.how summary { cursor: pointer; color: var(--bright); font-weight: 600; padding: 8px 0; }
+.how details { border-bottom: 1px solid var(--line); padding-bottom: 6px; }

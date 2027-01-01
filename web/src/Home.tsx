@@ -56,6 +56,41 @@ export default function Home() {
         })}
       </section>
 
+      <section className="card about how">
+  <h2>How did we get these results?</h2>
+
+  <details>
+    <summary>Z peak fit</summary>
+    <ol>
+      <li>Take events with exactly two muons of opposite charge.</li>
+      <li>Calculate the mass of each pair from the muons' momentum and direction.</li>
+      <li>Count the pairs in narrow mass ranges (bins) to make a histogram.</li>
+      <li>Around the Z, fit a curve: a particle peak with a low-side tail, plus a smooth background.</li>
+      <li>Repeat with different ranges and backgrounds to see how much the answer moves.</li>
+    </ol>
+    <p>The lower panel shows how far each point is from the curve. Large values mean the model is still missing something.</p>
+  </details>
+
+  <details>
+    <summary>Scaling with 10 MB read steps</summary>
+    <ol>
+      <li>Process the whole dataset with 1, 2 and 4 workers.</li>
+      <li>Repeat 3 times, rotating through the worker counts.</li>
+      <li>Take the median time for each.</li>
+      <li>Check every result against the single-process reference.</li>
+    </ol>
+    <p>Speed-up is the time with 1 worker divided by the time with more workers: 45.1 s, 25.1 s and 16.0 s.</p>
+  </details>
+
+  <details>
+    <summary>Earlier attempt with 50 MB steps</summary>
+    <p>Each worker read 50 MB at a time, and each worker count was run 3 times in a row.
+      The medians were 72.2 s, 57.6 s and 89.0 s for 1, 2 and 4 workers.</p>
+    <p>After reducing the step to 10 MB, 4 workers became much faster. The test order also
+      changed later, and memory was not profiled, so the cause is not proven.</p>
+  </details>
+</section>
+
       <dialog ref={dialog} className="lightbox" onClick={() => dialog.current?.close()}>
         <img src={`/${open[0]}`} alt={open[1]} />
         <p><b>{open[1]}.</b> {open[2]} Click anywhere to close.</p>
