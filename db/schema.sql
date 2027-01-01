@@ -10,3 +10,5 @@ CREATE TABLE IF NOT EXISTS chunk_results (
   counts BIGINT[] NOT NULL,
   PRIMARY KEY (run_id, start_event)
 );
+
+ALTER TABLE chunk_results ADD COLUMN IF NOT EXISTS worker INT;

@@ -14,8 +14,9 @@ def handle(run_id, start, stop):
     counts = process_range(FILE, start, stop)
     with psycopg.connect(DB) as conn:
         conn.execute(
-            "INSERT INTO chunk_results VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
-            (run_id, start, counts.tolist()),
+            """INSERT INTO chunk_results (run_id, start_event, counts, worker)
+               VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING""",
+            (run_id, start, counts.tolist(), os.getpid()),
         )
         conn.commit()  # make this chunk visible to other workers first
         conn.execute(
@@ -24,7 +25,6 @@ def handle(run_id, start, stop):
                  (SELECT count(*) FROM chunk_results WHERE run_id = %s)""",
             (run_id, run_id),
         )
-
 
 
 async def process(job, token):
@@ -36,7 +36,7 @@ async def process(job, token):
 
 async def main():
     Worker("chunks", process, {
-        "connection": "redis://localhost:6379",
+        "connection": os.getenv("REDIS_URL", "redis://localhost:6379"),
         "lockDuration": 10_000,
         "stalledInterval": 5_000,
     })

@@ -34,6 +34,17 @@ app.post("/runs", async (req, res) => {
   res.status(202).json({ runId, totalChunks: starts.length });
 });
 
+app.get("/runs", async (_req, res) => {
+  const result = await db.query(
+    `SELECT r.id, r.seconds, r.total_chunks,
+            COUNT(c.start_event)::int AS completed,
+            COUNT(DISTINCT c.worker)::int AS workers
+     FROM runs r LEFT JOIN chunk_results c ON c.run_id = r.id
+     GROUP BY r.id  HAVING COUNT(c.worker) > 0 ORDER BY r.id DESC LIMIT 10`,
+  );
+  res.json(result.rows);
+});
+
 app.get("/runs/:id", async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {
@@ -45,7 +56,10 @@ app.get("/runs/:id", async (req, res) => {
     res.status(404).json({ error: "run not found" });
     return;
   }
-  const saved = await db.query("SELECT counts FROM chunk_results WHERE run_id = $1", [id]);
+  const saved = await db.query(
+    "SELECT start_event, worker, counts FROM chunk_results WHERE run_id = $1",
+    [id],
+  );
   const { total_chunks, seconds } = run.rows[0];
   const done = saved.rows.length === total_chunks;
 
@@ -60,7 +74,13 @@ app.get("/runs/:id", async (req, res) => {
     total: total_chunks,
     seconds,
     counts: done ? counts : null,
+    chunks: saved.rows.map((r) => ({ start: Number(r.start_event), worker: r.worker })),
+    });
   });
+
+
+  app.get("/status", async (_req, res) => {
+  res.json(await queue.getJobCounts("waiting", "active", "failed"));
 });
 
 app.listen(3000, () => console.log("API on http://localhost:3000"));
